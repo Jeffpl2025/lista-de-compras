@@ -1,7 +1,7 @@
 // Guarda os arquivos do app para funcionar sem internet.
 // Ao publicar uma versão nova, troque o número abaixo (v1 -> v2...).
-const CACHE = "lista-compras-v12";
-const ARQUIVOS = ["./", "index.html", "styles.css", "catalogo.js", "icones.js", "app.js", "ads.js", "scanner.js", "vendor/zxing.min.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "lista-compras-v13";
+const ARQUIVOS = ["./", "index.html", "styles.css", "catalogo.js", "icones.js", "app.js", "ads.js", "scanner.js", "voltar.js", "vendor/zxing.min.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
