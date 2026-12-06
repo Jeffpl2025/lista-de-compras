@@ -117,3 +117,5 @@ h1{font-size:21px}
 .chip{flex:none;white-space:nowrap;font-size:12.5px;padding:3px 10px 3px 4px}
 .ac{top:48px;left:8px;right:8px}
 .bar button:disabled{opacity:.35;cursor:default}
+.com-anuncio .bar{padding-bottom:10px}
+.scanbar{bottom:var(--ad)}

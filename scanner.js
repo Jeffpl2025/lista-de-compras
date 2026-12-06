@@ -68,6 +68,7 @@
 
   // ---------- Câmera ----------
   async function abrir() {
+    if (window.Anuncio) window.Anuncio.esconder();
     $("scanMsg").textContent = "Aponte para o código de barras";
     $("scan").classList.add("on");
     ultimo = null; iguais = 0;
@@ -103,6 +104,7 @@
   }
 
   function fechar() {
+    if (window.Anuncio) window.Anuncio.mostrar();
     rodando = false; clearTimeout(timer);
     if (stream) stream.getTracks().forEach(t => t.stop());
     stream = null; $("video").srcObject = null;
