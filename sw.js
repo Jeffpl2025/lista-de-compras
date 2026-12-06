@@ -1,6 +1,6 @@
 // Guarda os arquivos do app para funcionar sem internet.
 // Ao publicar uma versão nova, troque o número abaixo (v1 -> v2...).
-const CACHE = "lista-compras-v15";
+const CACHE = "lista-compras-v17";
 const ARQUIVOS = ["./", "index.html", "styles.css", "catalogo.js", "icones.js", "app.js", "ads.js", "scanner.js", "voltar.js", "vendor/zxing.min.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
