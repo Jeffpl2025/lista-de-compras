@@ -174,7 +174,7 @@
       $("achNome").value = p.nome;
       $("achCat").value = p.cat || L.adivinha(p.nome) || "";
     } else {
-      $("achTit").textContent = navigator.onLine ? "Produto não encontrado — digite o nome" : "Sem internet — digite o nome";
+      $("achTit").textContent = navigator.onLine ? "Produto não encontrado — digite o nome (ou pesquise o código)" : "Sem internet — digite o nome";
       setTimeout(() => $("achNome").focus(), 50);
     }
   }
@@ -185,6 +185,15 @@
   $("btnScan").addEventListener("click", abrir);
   $("scanFechar").addEventListener("click", fechar);
   $("achCancelar").addEventListener("click", fecharAchado);
+  // Abre a busca do código na internet (Google), sem fechar a janela do produto
+  $("achBusca").addEventListener("click", e => {
+    e.preventDefault();
+    if (!codigoAtual) return;
+    const url = "https://www.google.com/search?q=" + encodeURIComponent(codigoAtual);
+    const nat = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+    if (nat) window.location.href = url; // no app Android, abre no navegador do celular
+    else window.open(url, "_blank", "noopener");
+  });
   $("achNovo").addEventListener("click", () => { fecharAchado(); abrir(); });
   $("achForm").addEventListener("submit", e => {
     e.preventDefault();

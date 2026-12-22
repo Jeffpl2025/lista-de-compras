@@ -156,7 +156,30 @@
     addItem($("nome").value, Math.max(1, parseInt($("qtd").value) || 1), $("cat").value);
     $("nome").value = ""; $("qtd").value = 1; $("cat").value = ""; escondeSug(); $("form").classList.remove("digitando"); $("nome").focus();
   });
-  $("sug").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) addItem(b.dataset.n, 1, ""); });
+  // Esquecer um nome salvo (digitado errado, que não compra mais etc.)
+  function esquece(nome) {
+    const k = norm(nome);
+    for (const h of Object.keys(S.historico)) if (norm(h) === k) delete S.historico[h];
+    salvar();
+  }
+  // Atalhos: toque adiciona; segurar o dedo (ou botão direito) oferece esquecer
+  let segurou = false, tSeg = null;
+  $("sug").addEventListener("pointerdown", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    segurou = false; clearTimeout(tSeg);
+    tSeg = setTimeout(() => {
+      segurou = true;
+      const nome = b.dataset.n;
+      confirma(`Tirar "${maiuscula(nome)}" dos atalhos e das sugestões?`, () => esquece(nome));
+    }, 600);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => $("sug").addEventListener(ev, () => clearTimeout(tSeg)));
+  $("sug").addEventListener("contextmenu", e => { if (e.target.closest(".chip")) e.preventDefault(); });
+  $("sug").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    if (segurou) { segurou = false; return; }
+    addItem(b.dataset.n, 1, "");
+  });
   $("lista").addEventListener("click", e => {
     const b = e.target.closest("[data-a]"); if (!b) return;
     const it = S.itens.find(i => i.id === b.closest(".item").dataset.id); if (!it) return;
@@ -198,7 +221,7 @@
     const hist = Object.entries(S.historico).sort((a, b) => b[1].n - a[1].n);
     for (const [nome, h] of hist) {
       const p = pontua(nome), k = norm(nome);
-      if (p && !vistos.has(k) && !naLista.has(k)) { vistos.add(k); res.push({ nome, cat: h.cat, p: p + 10 }); }
+      if (p && !vistos.has(k) && !naLista.has(k)) { vistos.add(k); res.push({ nome, cat: h.cat, p: p + 10, hist: true }); }
     }
     for (const it of PRODUTOS) {
       const p = pontua(it.nome), k = norm(it.nome);
@@ -211,7 +234,7 @@
     acLista = sugestoes(q); acSel = -1;
     const box = $("ac");
     if (!acLista.length) { box.hidden = true; box.innerHTML = ""; return; }
-    box.innerHTML = acLista.map((s, i) => `<button type="button" class="acit" data-i="${i}">${selo(s)}<span class="acnm">${esc(maiuscula(s.nome))}</span><span class="accat">${esc(s.cat || "")}</span></button>`).join("");
+    box.innerHTML = acLista.map((s, i) => `<button type="button" class="acit" data-i="${i}">${selo(s)}<span class="acnm">${esc(maiuscula(s.nome))}</span><span class="accat">${esc(s.cat || "")}</span>${s.hist ? `<span class="acdel" data-del="${i}" role="button" aria-label="Esquecer este nome" title="Esquecer este nome">×</span>` : ""}</button>`).join("");
     box.hidden = false;
   }
   function escondeSug() { $("ac").hidden = true; acSel = -1; }
@@ -234,10 +257,14 @@
     else if (e.key === "Escape") escondeSug();
   });
   $("ac").addEventListener("pointerdown", e => e.preventDefault()); // não perde o foco do campo
-  $("ac").addEventListener("click", e => { const b = e.target.closest(".acit"); if (b) escolhe(+b.dataset.i); });
+  $("ac").addEventListener("click", e => {
+    const d = e.target.closest(".acdel");
+    if (d) { e.preventDefault(); esquece(acLista[+d.dataset.del].nome); mostraSug(); return; }
+    const b = e.target.closest(".acit"); if (b) escolhe(+b.dataset.i);
+  });
 
   render();
-  window.Lista = { S, CATS, addItem, adivinha };
+  window.Lista = { S, CATS, addItem, adivinha, salvar };
 
   // PWA: funciona offline quando aberto no navegador (no app Android não é necessário)
   const nativo = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());

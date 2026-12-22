@@ -1,9 +1,12 @@
 // Banner do AdMob — só roda dentro do app Android (no navegador não faz nada).
-// IDs abaixo são os de TESTE do Google. Troque pelos seus antes de publicar
-// e mude TESTE para false (veja o LEIA-ME).
+// TESTE = true  -> mostra anúncios de teste do Google ("Test Ad"), seguro para você clicar.
+// TESTE = false -> anúncios reais do Bipou. Mude para false SÓ na versão que vai para a Play Store
+//                  (nunca clique nos seus próprios anúncios reais).
 (function () {
-  const TESTE = true;
-  const BANNER_ID = "ca-app-pub-3940256099942544/6300978111"; // ID de teste do Google
+  const TESTE = false;
+  const BANNER_REAL = "ca-app-pub-7058615788823435/9993118978"; // bloco "Banner lista" do Bipou
+  const BANNER_TESTE = "ca-app-pub-3940256099942544/6300978111"; // ID de teste do Google
+  const BANNER_ID = TESTE ? BANNER_TESTE : BANNER_REAL;
   const FOLGA = 4; // espaço extra (px) entre o banner e a barra de gestos do Android
 
   const C = window.Capacitor;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#161614">
 <meta name="description" content="Lista de compras simples, organizada por categoria.">
-<title>Lista de Compras</title>
+<title>Bipou – Lista de Compras</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -15,7 +15,8 @@
 <div class="wrap">
   <header>
     <div><h1>Lista de Compras</h1><div class="sub" id="resumo"></div></div>
-    <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="prog" cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)"/></svg>
+    <div class="topo"><button type="button" class="menubtn" id="btnMenu" aria-label="Produtos lidos pelo código" title="Produtos lidos pelo código"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M18 6v12M20 6v12"/></svg></button>
+    <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="prog" cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)"/></svg></div>
   </header>
   <form class="add" id="form" autocomplete="off">
     <div class="row"><input id="nome" placeholder="Adicionar item…" enterkeyhint="done" autocapitalize="sentences"><button type="button" class="scanbtn" id="btnScan" aria-label="Ler código de barras"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button><input id="qtd" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantidade"><button type="submit" class="addbtn" aria-label="Adicionar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -35,15 +36,25 @@
 </div>
 <div class="modal" id="achado"><form class="box" id="achForm" autocomplete="off">
   <p class="achtit" id="achTit">Buscando produto…</p>
-  <p class="achcod">Código <span id="achCod"></span></p>
+  <p class="achcod">Código <span id="achCod"></span> · <a href="#" id="achBusca">🔎 Pesquisar na internet</a></p>
   <input id="achNome" placeholder="Nome do produto">
   <div class="row"><select id="achCat"></select><input id="achQtd" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantidade"></div>
   <div class="row"><button type="button" class="ghost" id="achNovo">Ler outro</button><button type="button" class="ghost" id="achCancelar">Cancelar</button><button type="submit">Adicionar</button></div>
 </form></div>
+<div class="modal" id="painel"><div class="box cdbox">
+  <p class="achtit">Produtos lidos pelo código</p>
+  <p class="achcod" id="cdTotal"></p>
+  <p class="cddica">Importe uma lista no formato <b>código;nome do produto</b> (um por linha), por exemplo de uma planilha. Também serve de backup: copie a lista e guarde.</p>
+  <textarea id="cdTexto" rows="5" placeholder="7891000100103;Café torrado 500 g&#10;7896005800018;Arroz branco 5 kg"></textarea>
+  <p class="cdaviso" id="cdAviso"></p>
+  <div class="row"><button type="button" id="cdImportar">Importar</button><label class="ghost btnlike">Abrir arquivo<input type="file" id="cdArquivo" accept=".csv,.txt,text/plain,text/csv" hidden></label></div>
+  <div class="row"><button type="button" class="ghost" id="cdCopiar">Copiar lista</button><button type="button" class="ghost" id="cdCompartilhar">Compartilhar</button><button type="button" class="ghost" id="cdFechar">Fechar</button></div>
+</div></div>
 <script src="catalogo.js"></script>
 <script src="icones.js"></script>
 <script src="app.js"></script>
 <script src="scanner.js"></script>
+<script src="codigos.js"></script>
 <script src="voltar.js"></script>
 <script src="ads.js"></script>
 </body>

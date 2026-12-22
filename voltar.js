@@ -8,6 +8,7 @@
   // Da mais "de cima" para a mais "de baixo": [elemento, como fechar]
   const CAMADAS = [
     ["modal", () => $("mnao").click()],
+    ["painel", () => $("cdFechar").click()],
     ["achado", () => $("achCancelar").click()],
     ["scan", () => $("scanFechar").click()]
   ];
