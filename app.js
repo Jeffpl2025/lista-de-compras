@@ -264,7 +264,7 @@
   });
 
   render();
-  window.Lista = { S, CATS, addItem, adivinha, salvar };
+  window.Lista = { S, CATS, addItem, adivinha, salvar, selo, maiuscula, confirma };
 
   // PWA: funciona offline quando aberto no navegador (no app Android não é necessário)
   const nativo = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());

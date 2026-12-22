@@ -42,13 +42,19 @@
   <div class="row"><button type="button" class="ghost" id="achNovo">Ler outro</button><button type="button" class="ghost" id="achCancelar">Cancelar</button><button type="submit">Adicionar</button></div>
 </form></div>
 <div class="modal" id="painel"><div class="box cdbox">
-  <p class="achtit">Produtos lidos pelo código</p>
-  <p class="achcod" id="cdTotal"></p>
-  <p class="cddica">Importe uma lista no formato <b>código;nome do produto</b> (um por linha), por exemplo de uma planilha. Também serve de backup: copie a lista e guarde.</p>
-  <textarea id="cdTexto" rows="5" placeholder="7891000100103;Café torrado 500 g&#10;7896005800018;Arroz branco 5 kg"></textarea>
+  <div class="cdtopo"><p class="achtit">Meus produtos</p><button type="button" class="cdx" id="cdFechar" aria-label="Fechar">×</button></div>
+  <p class="cddica" id="cdTotal"></p>
+  <input id="cdBusca" type="search" placeholder="Procurar produto" autocomplete="off">
+  <div class="cdlista" id="cdLista"></div>
+  <details class="cdmais" id="cdMais"><summary>Backup</summary>
+    <p class="cddica">Guarde uma cópia dos seus produtos ou traga de outro celular.</p>
+    <div class="row"><button type="button" class="ghost" id="cdSalvar">Salvar backup</button><button type="button" class="ghost" id="cdRestaurar">Restaurar backup</button></div>
+    <div class="cdrest" id="cdRest" hidden>
+      <textarea id="cdTexto" rows="4" placeholder="Cole aqui o backup"></textarea>
+      <div class="row"><button type="button" id="cdImportar">Restaurar</button><label class="ghost btnlike">Abrir arquivo<input type="file" id="cdArquivo" accept=".csv,.txt,text/plain,text/csv" hidden></label></div>
+    </div>
+  </details>
   <p class="cdaviso" id="cdAviso"></p>
-  <div class="row"><button type="button" id="cdImportar">Importar</button><label class="ghost btnlike">Abrir arquivo<input type="file" id="cdArquivo" accept=".csv,.txt,text/plain,text/csv" hidden></label></div>
-  <div class="row"><button type="button" class="ghost" id="cdCopiar">Copiar lista</button><button type="button" class="ghost" id="cdCompartilhar">Compartilhar</button><button type="button" class="ghost" id="cdFechar">Fechar</button></div>
 </div></div>
 <script src="catalogo.js"></script>
 <script src="icones.js"></script>
