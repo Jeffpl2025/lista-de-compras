@@ -180,3 +180,16 @@ label.ghost{background:transparent;color:var(--muted);border:1px solid var(--lin
 .rclista .chip.on::after{content:"✓";margin-left:6px;font-weight:700}
 .rclista .chip .selo{width:24px;height:24px}
 #rcPronto{width:100%;padding:12px}
+
+/* Barrinha de rolagem das janelas */
+.rolo{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.rolo>.rclista,.rolo>.cdlista{flex:1;min-height:0;padding-right:14px;scrollbar-width:none}
+.rolo>.rclista::-webkit-scrollbar,.rolo>.cdlista::-webkit-scrollbar{display:none}
+.trilho{position:absolute;top:4px;bottom:4px;right:-4px;width:6px;border-radius:3px;background:var(--line);touch-action:none}
+.trilho[hidden]{display:none}
+.polegar{width:100%;border-radius:3px;background:var(--muted);opacity:.75}
+.rolo::after{content:"";position:absolute;left:0;right:12px;bottom:0;height:28px;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--card));opacity:0;transition:opacity .15s}
+.rolo.tem-mais::after{opacity:1}
+.trilho-pagina{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:3px;bottom:80px;width:5px;z-index:5;opacity:.85}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
