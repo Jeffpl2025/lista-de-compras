@@ -74,6 +74,36 @@
     });
     atualiza(); setTimeout(atualiza, 500);
   }
+  // Atalhos (faixa horizontal): barrinha fininha embaixo dos nomes, mostrando que dá para arrastar para o lado.
+  function barraHorizontal(faixa) {
+    if (!faixa) return;
+    const col = document.createElement("div");
+    col.className = "sugcol";
+    faixa.parentNode.insertBefore(col, faixa);
+    col.appendChild(faixa);
+    const trilho = document.createElement("div");
+    trilho.className = "trilho-h";
+    trilho.innerHTML = '<div class="polegar"></div>';
+    col.appendChild(trilho);
+    const pol = trilho.firstChild;
+    function atualiza() {
+      const w = faixa.clientWidth, t = faixa.scrollWidth;
+      const sobra = t > w + 2;
+      trilho.hidden = !sobra;
+      col.classList.toggle("tem-mais", sobra && faixa.scrollLeft + w < t - 4);
+      if (!sobra) return;
+      const tw = trilho.clientWidth;
+      const pw = Math.max(24, tw * w / t);
+      pol.style.width = pw + "px";
+      pol.style.transform = `translateX(${(tw - pw) * faixa.scrollLeft / (t - w)}px)`;
+    }
+    faixa.addEventListener("scroll", atualiza, { passive: true });
+    new MutationObserver(atualiza).observe(faixa, { childList: true, subtree: true });
+    if (window.ResizeObserver) new ResizeObserver(atualiza).observe(faixa);
+    window.addEventListener("resize", atualiza);
+    atualiza();
+  }
+  barraHorizontal(document.getElementById("sug"));
   barraPagina();
   barra(document.getElementById("rcLista"));
   barra(document.getElementById("cdLista"));
