@@ -133,7 +133,7 @@
     const freq = Object.entries(S.historico).filter(([k]) => !naLista.has(norm(k))).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
     $("verTodos").hidden = Object.keys(S.historico).length <= freq.length;
     $("sugrow").classList.toggle("vazio", !freq.length && $("verTodos").hidden);
-    $("sug").innerHTML = freq.map(([k]) => `<button type="button" class="chip" data-n="${esc(k)}">${selo({ nome: k, cat: S.historico[k].cat })}${esc(maiuscula(k))}</button>`).join("");
+    $("sug").innerHTML = freq.map(([k]) => `<button type="button" class="chip" data-n="${esc(k)}">${selo({ nome: k, cat: S.historico[k].cat })}<span class="chnm">${esc(maiuscula(k))}</span></button>`).join("");
   }
 
   function salvar() {

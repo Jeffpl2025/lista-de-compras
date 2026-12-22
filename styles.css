@@ -207,3 +207,10 @@ html::-webkit-scrollbar{display:none}
 .sug .chip .selo{width:18px;height:18px;font-size:11px;margin-right:5px}
 .sug .chip .selo svg{width:12px;height:13px}
 .vertodos{font-size:11.5px;padding:3px 9px}
+/* Atalhos: caixa um pouco maior, e nomes longos cortados com reticências */
+.sug .chip{font-size:12px;padding:5px 11px 5px 4px;max-width:170px}
+.sug .chip .selo{width:22px;height:22px;font-size:12px;margin-right:6px;flex:none}
+.sug .chip .selo svg{width:14px;height:15px}
+.sug .chip{overflow:hidden;text-overflow:ellipsis}
+.vertodos{font-size:12px;padding:6px 11px}
+.sug .chnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
