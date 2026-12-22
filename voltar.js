@@ -9,6 +9,7 @@
   const CAMADAS = [
     ["modal", () => $("mnao").click()],
     ["painel", () => $("cdFechar").click()],
+    ["recentes", () => $("rcFechar").click()],
     ["achado", () => $("achCancelar").click()],
     ["scan", () => $("scanFechar").click()]
   ];

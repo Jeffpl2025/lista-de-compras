@@ -22,8 +22,7 @@
     <div class="row"><input id="nome" placeholder="Adicionar item…" enterkeyhint="done" autocapitalize="sentences"><button type="button" class="scanbtn" id="btnScan" aria-label="Ler código de barras"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button><input id="qtd" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantidade"><button type="submit" class="addbtn" aria-label="Adicionar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <div class="ac" id="ac" hidden></div>
     <div class="row catrow"><select id="cat" aria-label="Categoria"></select></div>
-    <div class="sug" id="sug"></div>
-    
+    <div class="sugrow" id="sugrow"><div class="sug" id="sug"></div><button type="button" class="vertodos" id="verTodos">Todos</button></div>
   </form>
   <div id="lista"></div>
 </div>
@@ -41,17 +40,24 @@
   <div class="row"><select id="achCat"></select><input id="achQtd" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantidade"></div>
   <div class="row"><button type="button" class="ghost" id="achNovo">Ler outro</button><button type="button" class="ghost" id="achCancelar">Cancelar</button><button type="submit">Adicionar</button></div>
 </form></div>
+<div class="modal" id="recentes"><div class="box rcbox">
+  <div class="cdtopo"><p class="achtit">Já comprados</p><button type="button" class="cdx" id="rcFechar" aria-label="Fechar">×</button></div>
+  <p class="cddica">Toque para pôr na lista. Tocou errado? Toque de novo para tirar.</p>
+  <input id="rcBusca" type="search" placeholder="Procurar" autocomplete="off">
+  <div class="rclista" id="rcLista"></div>
+  <button type="button" id="rcPronto">Pronto</button>
+</div></div>
 <div class="modal" id="painel"><div class="box cdbox">
   <div class="cdtopo"><p class="achtit">Meus produtos</p><button type="button" class="cdx" id="cdFechar" aria-label="Fechar">×</button></div>
   <p class="cddica" id="cdTotal"></p>
   <input id="cdBusca" type="search" placeholder="Procurar produto" autocomplete="off">
   <div class="cdlista" id="cdLista"></div>
   <details class="cdmais" id="cdMais"><summary>Backup</summary>
-    <p class="cddica">Guarde uma cópia dos seus produtos ou traga de outro celular.</p>
-    <div class="row"><button type="button" class="ghost" id="cdSalvar">Salvar backup</button><button type="button" class="ghost" id="cdRestaurar">Restaurar backup</button></div>
+    <p class="cddica">Salve uma cópia dos seus produtos ou importe o backup de outra pessoa. Os nomes que você já tem não mudam.</p>
+    <div class="row"><button type="button" class="ghost" id="cdSalvar">Salvar backup</button><button type="button" class="ghost" id="cdRestaurar">Importar backup</button></div>
     <div class="cdrest" id="cdRest" hidden>
       <textarea id="cdTexto" rows="4" placeholder="Cole aqui o backup"></textarea>
-      <div class="row"><button type="button" id="cdImportar">Restaurar</button><label class="ghost btnlike">Abrir arquivo<input type="file" id="cdArquivo" accept=".csv,.txt,text/plain,text/csv" hidden></label></div>
+      <div class="row"><button type="button" id="cdImportar">Importar</button><label class="ghost btnlike">Abrir arquivo<input type="file" id="cdArquivo" accept=".csv,.txt,text/plain,text/csv" hidden></label></div>
     </div>
   </details>
   <p class="cdaviso" id="cdAviso"></p>
@@ -61,6 +67,7 @@
 <script src="app.js"></script>
 <script src="scanner.js"></script>
 <script src="codigos.js"></script>
+<script src="recentes.js"></script>
 <script src="voltar.js"></script>
 <script src="ads.js"></script>
 </body>

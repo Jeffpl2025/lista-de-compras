@@ -131,6 +131,8 @@
     }
     const naLista = new Set(S.itens.map(i => norm(i.nome)));
     const freq = Object.entries(S.historico).filter(([k]) => !naLista.has(norm(k))).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+    $("verTodos").hidden = Object.keys(S.historico).length <= freq.length;
+    $("sugrow").classList.toggle("vazio", !freq.length && $("verTodos").hidden);
     $("sug").innerHTML = freq.map(([k]) => `<button type="button" class="chip" data-n="${esc(k)}">${selo({ nome: k, cat: S.historico[k].cat })}${esc(maiuscula(k))}</button>`).join("");
   }
 
@@ -264,7 +266,7 @@
   });
 
   render();
-  window.Lista = { S, CATS, addItem, adivinha, salvar, selo, maiuscula, confirma };
+  window.Lista = { S, CATS, addItem, adivinha, salvar, selo, maiuscula, confirma, norm };
 
   // PWA: funciona offline quando aberto no navegador (no app Android não é necessário)
   const nativo = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());

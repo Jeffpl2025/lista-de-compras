@@ -1,5 +1,5 @@
 // "Meus produtos": produtos que o usuário já leu pelo código de barras.
-// Lista simples com busca e botão de excluir; backup (salvar/restaurar) fica recolhido.
+// Lista simples com busca e botão de excluir; backup (salvar/importar) fica recolhido.
 (function () {
   "use strict";
   const L = window.Lista;
@@ -65,19 +65,23 @@
     try { await navigator.clipboard.writeText(t); aviso("Backup copiado. Cole num lugar seguro, como uma conversa sua no WhatsApp ou um e-mail.", true); }
     catch (e) { $("cdRest").hidden = false; $("cdTexto").value = t; $("cdTexto").select(); aviso("Copie o texto acima e guarde num lugar seguro.", true); }
   }
-  function restaurar(texto) {
-    let ok = 0;
+  function importar(texto) {
+    let ok = 0, validas = 0, iguais = 0;
     for (const linha of String(texto).split(/\r?\n/)) {
       const partes = linha.trim().split(/[;\t,]/).map(x => x.trim());
       const cod = (partes[0] || "").replace(/\D/g, "");
       const nome = (partes[1] || "").replace(/^"|"$/g, "").trim();
       if (!/^\d{8,14}$/.test(cod) || !nome) continue;
+      validas++;
+      if (cods()[cod]) { iguais++; continue; } // já tem: mantém o seu nome
       cods()[cod] = { nome, cat: CAT_POR_NOME[norm(partes[2] || "")] || L.adivinha(nome) || "Outros" };
       ok++;
     }
-    if (!ok) { aviso("Esse texto não parece um backup do Bipou.", false); return; }
-    L.salvar(); $("cdTexto").value = ""; $("cdRest").hidden = true; desenha();
-    aviso(ok === 1 ? "1 produto restaurado." : `${ok} produtos restaurados.`, true);
+    if (!validas) { aviso("Esse texto não parece um backup do Bipou.", false); return; }
+    if (ok) L.salvar();
+    $("cdTexto").value = ""; $("cdRest").hidden = true; desenha();
+    const novos = ok === 0 ? "Nenhum produto novo" : ok === 1 ? "1 produto novo importado" : `${ok} produtos novos importados`;
+    aviso(novos + (iguais ? ` · ${iguais} você já tinha` : "") + ".", true);
   }
 
   // ---------- Botões ----------
@@ -87,12 +91,12 @@
   $("cdRestaurar").addEventListener("click", () => { const r = $("cdRest"); r.hidden = !r.hidden; aviso("", true); if (!r.hidden) $("cdTexto").focus(); });
   $("cdImportar").addEventListener("click", () => {
     if (!$("cdTexto").value.trim()) { aviso("Cole o backup no campo acima ou abra o arquivo.", false); return; }
-    restaurar($("cdTexto").value);
+    importar($("cdTexto").value);
   });
   $("cdArquivo").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const r = new FileReader();
-    r.onload = () => restaurar(r.result);
+    r.onload = () => importar(r.result);
     r.onerror = () => aviso("Não foi possível ler o arquivo.", false);
     r.readAsText(f, "utf-8");
     e.target.value = "";

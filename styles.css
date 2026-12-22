@@ -160,3 +160,23 @@ header{align-items:center}
 .cdaviso.ok{color:var(--accent)}
 .cdaviso:empty{display:none}
 label.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+
+/* Atalhos: linha + "Todos" e painel de já comprados */
+.sugrow{display:flex;align-items:center;gap:6px;min-width:0}
+.sugrow.vazio{display:none}
+.sugrow .sug{flex:1;min-width:0;margin-right:0}
+.vertodos{flex:none;font-size:12.5px;padding:4px 10px;border-radius:999px;background:transparent;color:var(--accent);border:1px solid var(--accent);font-weight:600;white-space:nowrap}
+.vertodos[hidden]{display:none}
+.rcbox{display:flex;flex-direction:column;gap:10px;max-width:440px;height:calc(100vh - 40px);height:calc(100dvh - 40px);max-height:720px}
+.rcbox p{margin:0}
+#rcBusca{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+#rcBusca[hidden]{display:none}
+.rclista{flex:1;overflow-y:auto;margin:0 -6px;padding:0 6px}
+.rcsec{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.rcsec:first-child{margin-top:2px}
+.rcchips{display:flex;flex-wrap:wrap;gap:6px}
+.rclista .chip{font-size:13.5px;padding:4px 12px 4px 4px;border:1.5px solid transparent;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.rclista .chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.rclista .chip.on::after{content:"✓";margin-left:6px;font-weight:700}
+.rclista .chip .selo{width:24px;height:24px}
+#rcPronto{width:100%;padding:12px}
